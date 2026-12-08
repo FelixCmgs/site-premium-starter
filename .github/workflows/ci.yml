@@ -1,0 +1,21 @@
+# À chaque PR : build et audit Lighthouse (performance, accessibilité, SEO).
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SECTOR: restaurant
+      - run: npx lhci autorun
+        continue-on-error: true
